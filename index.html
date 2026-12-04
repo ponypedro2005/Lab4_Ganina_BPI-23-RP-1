@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Список книг к прочтению с сохранением данных в браузере">
+  <title>Мой список чтения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="eyebrow">ЛИЧНАЯ БИБЛИОТЕКА</div>
+      <h1>Мой список чтения</h1>
+      <p class="subtitle">Сохраняйте книги, отмечайте прочитанное и двигайтесь к новым историям.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title">Добавить книгу</h2>
+      <form id="book-form" class="add-form">
+        <label class="sr-only" for="book-input">Название книги</label>
+        <input id="book-input" type="text" placeholder="Например, Мастер и Маргарита" autocomplete="off">
+        <button type="submit" class="add-button">Добавить <span aria-hidden="true">＋</span></button>
+      </form>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="list-section" aria-labelledby="list-title">
+      <div class="list-heading">
+        <div>
+          <div class="eyebrow">ВАША КОЛЛЕКЦИЯ</div>
+          <h2 id="list-title">Книги <span id="book-count" class="count">0</span></h2>
+        </div>
+        <div class="filters" role="group" aria-label="Фильтр книг">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="filter" data-filter="unread" aria-pressed="false">К прочтению</button>
+          <button type="button" class="filter" data-filter="read" aria-pressed="false">Прочитано</button>
+        </div>
+      </div>
+      <ul id="book-list" class="book-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">▤</div>
+        <h3>Здесь пока пусто</h3>
+        <p>Добавьте первую книгу — она появится в вашем списке.</p>
+      </div>
+    </section>
+
+    <footer>Ваш список хранится в этом браузере · Практическая работа 4</footer>
+  </main>
+</body>
+</html>
